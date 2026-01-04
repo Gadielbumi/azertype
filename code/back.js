@@ -4,8 +4,5 @@
 
 let switchingEffect =document.getElementById("arrow-left")
 switchingEffect.addEventListener("click" , ()=>{
-    console.log('salut cool')
-    console.log('le guu')
+    console.log('salut')
 })
-
-console.log('google')
