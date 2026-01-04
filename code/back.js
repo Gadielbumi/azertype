@@ -7,3 +7,5 @@ switchingEffect.addEventListener("click" , ()=>{
     console.log('salut cool')
     console.log('le guu')
 })
+
+console.log('google')
