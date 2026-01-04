@@ -1,0 +1,261 @@
+:root{
+    --color-base:hsl(308, 21%, 59%);
+    --font-degrader:#DA22FF;  /* fallback for old browsers */
+}
+
+*{
+    padding: 0;
+    margin: 0;
+    
+}
+body{
+    background-color:#2b2738;
+      
+}
+/* debut partie droite */
+ .slider{
+    position:relative;
+    height:auto ;
+    width:45%;
+   
+ }
+ 
+#itemsimg img{
+  
+
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    list-style-type: none;
+    overflow: hidden;
+
+    height: 40em;
+    width: 37em;
+    border-radius: 1em;
+
+    
+    margin: 1em;
+    object-fit: cover;
+    border:2px solid #ffff;
+
+    
+}
+#itemsimg .active {
+    display: block;
+    z-index: 1;   
+
+}
+.fleche{
+    display: flex;
+    flex-direction: row;
+    gap:32em;
+    position:absolute;
+    left:2.2em;
+    bottom:20em;
+    /* height: 100%; */
+}
+.fleche a:hover{
+    
+    text-align: center;
+    font-size:2em;
+    color: #ffff;
+}
+
+.title {
+    text-transform: uppercase;
+    font-size: 2.2em;
+    font-family: consolas;
+    color: #ffff;
+
+    position: absolute;
+    left: 2.7em;
+    bottom: 6em;
+}
+aside p{
+    font-size: 1.3em;
+    font-family: consolas;
+    color: #ffff;
+
+    position: absolute;
+    left: 7em;
+    bottom: 7em;
+}
+aside p span{
+    color:var(--font-degrader);
+}
+/* bouton de retour vers le site  */
+.bouton{
+    background-color:#532f4f8c;
+    height:2em;
+    width:10.5em;
+    position:absolute;
+    top:2.5em;
+    left:26.5em ;
+    z-index: 10;
+
+    border-radius: 1em;
+    
+}
+.bouton a{
+    text-decoration: none;
+    font-family: Arial,  sans-serif;
+    color: #ffff;
+    font-weight:505;
+
+    position: relative;
+    top:6px;
+    left: 13px;
+    text-align:center;
+}
+.bouton:hover{
+    background:var(--color-base);
+    box-shadow: 5px 5px 10px rgba(0,0,0,0.3);
+}
+
+
+/* debut partie droite */
+main{
+
+    height:auto;
+    width:50%;
+    position:absolute;
+    right: 0;
+    top: 0;
+
+    padding: 1em;
+
+    
+}
+main h1{
+    font-family: Audiowide;
+    font-size: 2.5em;
+    color: #ffff;
+    text-align: center;
+    text-transform: uppercase;
+    position: relative;
+    top:1em;
+}
+main p{
+    font-family: Arial,  sans-serif;
+    font-size: 1.2em;
+    color: #ffff;
+    font-weight: 550;
+    position: relative;
+    top: 5em;
+    left:2.5em;
+}
+form {
+    position: relative;
+    top: 6.7em;
+    left:3em;
+
+}
+form label{
+    font-family: Arial,  sans-serif;
+    font-size: 1.2em;
+    color: #ffff;
+    font-weight: 470;
+
+}
+form #Userword{
+    height:auto;
+    width:25em;
+    position: absolute;
+    top:12em ;
+    left:12em;
+    overflow: auto;
+    border-radius: 0.5em ;
+    padding: 0.5em 0 0 0.5em;
+}
+form #Userword::placeholder {
+    font-family:Audiowide ;
+    font-size: 1.7em;
+    text-transform: uppercase;
+    margin-left:2em;
+   
+}
+
+form #bouton{ 
+    font-family: Arial, sans-serif;
+    font-weight: 800;
+    color: #ffff;
+    text-transform: uppercase;
+    letter-spacing:1px;
+
+
+    height: 3.3em;
+    width: 9em;
+    position: relative;
+    top:24em;
+    left:9em;
+     background: #DA22FF;  /* fallback for old browsers */
+    background: -webkit-linear-gradient(to right, #9733EE, #DA22FF);  /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #9733EE, #DA22FF); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    border-radius: 1.3em;
+    border: none;
+}
+form #bouton:hover{
+    background:#ffff;
+    color: #9733EE;
+    animation: 0.5s;
+    border: 1PX solid #9733EE;
+}
+#systemWord{
+    color: #ffff;
+}
+.logo {
+     font-family:Audiowide;
+     text-transform: uppercase;
+     text-align: center;
+    
+
+
+    height:2.6em;
+    width:3em;
+    position: absolute;
+    top:26.1em ;
+    left:7.4em;
+    background: #DA22FF;  /* fallback for old browsers */
+    background: -webkit-linear-gradient(to right, #9733EE, #DA22FF);  /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #9733EE, #DA22FF); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    border-radius: 0.5em 0 0 0.5em;
+
+}
+.output{
+    position: relative;
+    top: 1.5em;
+    left: 5.5em;  
+}
+.output p{
+    color: #9733EE;
+}
+
+.info{
+    display:flex;
+    flex-direction:row;
+    gap:2em;
+    position:absolute;
+    top:33.5em;
+    left:11em;
+}
+.info p{
+    text-align: center;
+}
+
+/* debut footer */
+footer{
+    padding: 6px;
+    height:auto;
+    width: 100%;
+
+    background-color: var(--color-base);
+    position:relative;
+    
+}
+.copyrigth p{
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 600;
+    font-size: 1em;
+    color: #ffff;
+    text-align: center;
+}

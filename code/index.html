@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="back.js" defer></script>
+    <link rel="stylesheet"  href="style.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+     
+    <title>Azertype</title>
+</head>
+<body>
+   <aside class="slider">
+        <div id="itemsimg">
+          
+                <img src="../img/slider/pink-blue-sky-with-mountains.jpg" alt="pink-blue-sky-with-mountains" class="active">
+                <img src="../img/slider/beautiful-bright-pop-landscapes.jpg" alt="beautiful-bright-pop-landscapes">
+                <img src="../img/slider/beautiful-view-with-clouds.jpg" alt="beautiful-view-with-clouds">
+                <img src="../img/slider/top-mountain-view.jpg" alt="top-mountain-view">                        
+        </div>
+       <div class="fleche">
+                        <a href="#" id="arrow-left" class="arrow"><i class="fa-solid fa-arrow-left"></i></a>
+                        <a href="#" id="arrow-right" class="arrow"><i class="fa-solid fa-arrow-right"></i></a>  
+                   </div>
+     
+        <div class="bouton">
+            <a href="#" title="Allez vers mon site ">Back to website <i class="fa-solid fa-arrow-right"></i> </a>
+        </div>
+        <p class="title">bienvenue sur azertype</p>
+        <p>Le site ou apprendre a <span>saisir</span></p>
+          <div class="boutonslider">
+            <a href="#" class="1" title="premiere photo"></a>
+            <a href="#" class="2" title="deuxieme photo"></a>
+            <a href="#" class="3" title="troisieme photo"></a>
+        </div>
+    <!-- slider animation -->
+
+   </aside>  
+<!-- debut partie droite              -->
+   <main >
+         <h1>Azertype</h1>
+         <p>Quelle type voulez vous: </p>
+       
+            <form action="" method="get">
+                <input type="radio" name="choix" id="mots"><label for="mots"> mots</label>
+                <input type="radio" name="choix" id="phrases" checked><label for="phrases"> phrases</label>
+                <textarea  name="Userword" id="Userword" placeholder="ex:bonjour" rows="5" cols="30"></textarea>
+                <input id="bouton"type="submit" value="valider">
+            </form>
+        <div class="output">
+            <p>Saisez: <span id="systemWord">mon mot</span></p>
+        </div>
+        <div class="info">
+            <p>temps restant: <span id="temps"> 8:00</span></p>
+            <p>score: <span id="score">6/10</span></p>
+        </div>
+        <!-- <p class="logo">a</p> -->
+        
+<!-- debut fouter -->  
+   </main>
+
+
+    <footer>
+            <div class="copyrigth">
+                <p>&copy; webtrinity tout droit reserver</p>
+            </div>
+    </footer>
+
+  
+    
+        
+</body>
+</html>
