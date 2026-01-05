@@ -49,7 +49,7 @@ let userChoice= radioChecked ? radioChecked.value : null
 
 //fin du choix 
 //Faire choix random 
-let numberRandom = Math.random * mesMots.length
+let numberRandom = Math.floor( Math.random() * mesMots.length)
 let outputWord = mesMots[numberRandom]
 console.log(outputWord)
 //debut des cas possible
