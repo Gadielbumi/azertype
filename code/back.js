@@ -51,8 +51,10 @@ let userChoice= radioChecked ? radioChecked.value : null
 //Faire choix random 
 let numberRandom = Math.floor( Math.random() * mesMots.length)
 let outputWord = mesMots[numberRandom]
-console.log(outputWord)
+let outputSentences =mesPhrases[numberRandom]
+let outputspan =document.getElementById("systemWord")
 //debut des cas possible
 if (userChoice==="mots"){
-
+   //modifier la sortie 
+   outputspan.textContent = outputWord
 }
