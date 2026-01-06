@@ -54,7 +54,61 @@ let outputWord = mesMots[numberRandom]
 let outputSentences =mesPhrases[numberRandom]
 let outputspan =document.getElementById("systemWord")
 //debut des cas possible
-if (userChoice==="mots"){
-   //modifier la sortie 
+
+switch(userChoice){
+    case "mots":
    outputspan.textContent = outputWord
+   break
+   case "phrases":
+    outputspan.textContent= outputSentences
+    break
 }
+//debut du tretement d'entrer 
+
+//verification 
+function validationEntree(entree) {
+  let regex = /^[a-zA-ZÀ-ÿ\s]+$/ // lettres + accents + espaces
+  return regex.test(entree)
+}
+
+// Récupération du formulaire
+let formData = document.querySelector("form");
+
+formData.addEventListener("submit", function(event) {
+  event.preventDefault()// empêche le rechargement
+
+  // Récupérer la valeur de l'input
+  let userWord = document.getElementById("Userword").value
+  let blockUserInput =document.getElementById("Userword")
+  let errorMessage =document.getElementById("errorMessage")
+  
+  // Vérifier avec la regex
+  if (validationEntree(userWord)) {
+    console.log("✅ C'est validé !")
+    blockUserInput.classList.remove("erreur")
+   errorMessage.classList.add("incorectDefault")
+   errorMessage.classList.remove("incorect")
+
+  let score=0
+
+  if ( userChoice==="mots"){
+    if (userWord===outputWord){
+        score+=1
+       
+    }
+    else{
+       console.log(score)
+    }
+  }
+   
+  }
+  
+
+
+   else {
+   blockUserInput.classList.add("erreur")
+   errorMessage.classList.remove("incorectDefault")
+   errorMessage.classList.add("incorect")
+   
+  }
+})
