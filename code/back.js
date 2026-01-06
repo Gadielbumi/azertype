@@ -89,11 +89,11 @@ formData.addEventListener("submit", function(event) {
    errorMessage.classList.add("incorectDefault")
    errorMessage.classList.remove("incorect")
 
-  let score=0
+
 //apres validation du regex pour les mots
   if ( userChoice==="mots"){
     if (userWord===outputWord){
-        score+=1
+       
     //regeneration de la sortie
          
         numberRandom = Math.floor( Math.random() * mesMots.length)
@@ -101,11 +101,12 @@ formData.addEventListener("submit", function(event) {
         outputspan.textContent = outputWord
     }
     else{
-       console.log(score)
+     
      //regeneration de la sortie
         
         numberRandom = Math.floor( Math.random() * mesMots.length)
         console.log(numberRandom)
+        outputWord = mesMots[numberRandom]
         outputspan.textContent = outputWord
     }
   }
