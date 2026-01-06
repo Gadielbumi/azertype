@@ -90,17 +90,43 @@ formData.addEventListener("submit", function(event) {
    errorMessage.classList.remove("incorect")
 
   let score=0
-
+//apres validation du regex pour les mots
   if ( userChoice==="mots"){
     if (userWord===outputWord){
         score+=1
-       
+    //regeneration de la sortie
+         
+        numberRandom = Math.floor( Math.random() * mesMots.length)
+        outputWord = mesMots[numberRandom]
+        outputspan.textContent = outputWord
     }
     else{
        console.log(score)
+     //regeneration de la sortie
+        
+        numberRandom = Math.floor( Math.random() * mesMots.length)
+        console.log(numberRandom)
+        outputspan.textContent = outputWord
     }
   }
-   
+//apres validation du regex pour les phrases
+   if ( userChoice==="phrases"){
+    if (userWord===outputSentences){
+        score+=1
+    //regeneration de la sortie
+         
+        numberRandom = Math.floor( Math.random() * mesMots.length)
+        outputSentences = mesPhrases[numberRandom]
+        outputspan.textContent = outputSentences
+    }
+    else{
+       console.log(score)
+     //regeneration de la sortie
+        numberRandom = Math.floor( Math.random() * mesMots.length)
+        outputSentences = mesPhrases[numberRandom]
+        outputspan.textContent = outputSentences
+    }
+  }
   }
   
 
