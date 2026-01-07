@@ -199,14 +199,42 @@ form #bouton{
     width: 9em;
     position: relative;
     top:24em;
-    left:9em;
+    left:3em;
+    background: #11998e;  /* fallback for old browsers */
+    background: -webkit-linear-gradient(to right, #38ef7d, #11998e);  /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #38ef7d, #11998e); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+
+    border-radius: 1.3em;
+    border: none;
+}
+form #bouton:hover{
+    background:#ffff;
+    color: #9733EE;
+    animation: 0.5s;
+    border: 1PX solid #9733EE;
+}
+
+
+form #start{ 
+    font-family: Arial, sans-serif;
+    font-weight: 800;
+    color: #ffff;
+    text-transform: uppercase;
+    letter-spacing:1px;
+
+
+    height: 3.3em;
+    width: 10em;
+    position: relative;
+    top:24em;
+    left:6em;
      background: #DA22FF;  /* fallback for old browsers */
     background: -webkit-linear-gradient(to right, #9733EE, #DA22FF);  /* Chrome 10-25, Safari 5.1-6 */
     background: linear-gradient(to right, #9733EE, #DA22FF); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
     border-radius: 1.3em;
     border: none;
 }
-form #bouton:hover{
+form #start:hover{
     background:#ffff;
     color: #9733EE;
     animation: 0.5s;

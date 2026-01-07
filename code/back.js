@@ -1,5 +1,13 @@
 //initialisation varible
+let correct =0
+let question=0
+let timer =15
+let interval
 
+    let numberRandom = Math.floor( Math.random() * mesMots.length)
+    let outputWord = mesMots[numberRandom]
+    let outputSentences =mesPhrases[numberRandom]
+    let outputspan =document.getElementById("systemWord")
 
 
 // Liste de 25 mots
@@ -40,42 +48,82 @@ const mesPhrases = [
   "Le temps passe vite."
 ];
 //debut determination du choix
+let radioChecked = document.querySelector('input[name="choix"]:checked')
+let userChoice= radioChecked ? radioChecked.value : null
+printExercices()
 
 //elaboration de l'algo
-let radioChecked=document.querySelector('input[name="choix"]:checked')
-let userChoice= radioChecked ? radioChecked.value : null
-//actualisation 
+let choixElements = document.getElementsByName("choix")
+console.log(choixElements)
 
+for(let i=0; i < choixElements.length;i++ ){
+  choixElements[i].addEventListener("click",() => {
+    radioChecked = document.querySelector('input[name="choix"]:checked')
+    userChoice = radioChecked ? radioChecked.value : null
+    printExercices()
+  })
+}
+
+let statusgame = document.getElementById("start")
+let currentstatusGame =document.getElementById("start").value
+
+
+
+
+//actualisation 
+function printExercices(){
+      //Faire choix random 
+    let numberRandom = Math.floor( Math.random() * mesMots.length)
+    let outputWord = mesMots[numberRandom]
+    let outputSentences =mesPhrases[numberRandom]
+    let outputspan =document.getElementById("systemWord")
+    //debut des cas possible
+
+    switch(userChoice){
+        case "mots":
+      outputspan.textContent = outputWord
+      break
+      case "phrases":
+        outputspan.textContent= outputSentences
+        break
+    }
+}
 
 //fin du choix 
-//Faire choix random 
-let numberRandom = Math.floor( Math.random() * mesMots.length)
-let outputWord = mesMots[numberRandom]
-let outputSentences =mesPhrases[numberRandom]
-let outputspan =document.getElementById("systemWord")
-//debut des cas possible
 
-switch(userChoice){
-    case "mots":
-   outputspan.textContent = outputWord
-   break
-   case "phrases":
-    outputspan.textContent= outputSentences
-    break
-}
 //debut du tretement d'entrer 
-
+function updateScore() { document.getElementById("score").textContent = `Score : ${correct}/${question}` }
 //verification 
 function validationEntree(entree) {
-  let regex = /^[a-zA-ZÀ-ÿ\s]+$/ // lettres + accents + espaces
+  let regex = /^[a-zA-ZÀ-ÿ.\s]+$/ // lettres + accents + espaces
   return regex.test(entree)
 }
+//intervebtion du temps 
+let timerElement= document.getElementsByName("temps")
+
+
+   
+    clearInterval(interval)
+    timer = 15
+    timerElement.textContent = timer
+
+    interval = setInterval(function() { 
+      timer--; 
+      timerElement.textContent = timer
+        if (timer <= 0) { 
+          clearInterval(interval)
+          timerElement.textContent = "⏰ Temps écoulé !"
+        }
+    }, 1000)
+
+  
 
 // Récupération du formulaire
 let formData = document.querySelector("form");
 
 formData.addEventListener("submit", function(event) {
   event.preventDefault()// empêche le rechargement
+
 
   // Récupérer la valeur de l'input
   let userWord = document.getElementById("Userword").value
@@ -92,16 +140,22 @@ formData.addEventListener("submit", function(event) {
 
 //apres validation du regex pour les mots
   if ( userChoice==="mots"){
+  //cas correct 
     if (userWord===outputWord){
+     //progression
+        correct+=1
+        question+=1
+        updateScore()
        
     //regeneration de la sortie
-         
-        numberRandom = Math.floor( Math.random() * mesMots.length)
-        outputWord = mesMots[numberRandom]
-        outputspan.textContent = outputWord
+        printExercices()
     }
     else{
-     
+  //cas incorect
+    //progression
+          
+          question+=1
+          updateScore()
      //regeneration de la sortie
         
         numberRandom = Math.floor( Math.random() * mesMots.length)
@@ -112,16 +166,25 @@ formData.addEventListener("submit", function(event) {
   }
 //apres validation du regex pour les phrases
    if ( userChoice==="phrases"){
+    //cas correct 
     if (userWord===outputSentences){
-        score+=1
+    //progression
+        correct+=1
+        question+=1
+        updateScore()
+      
     //regeneration de la sortie
          
         numberRandom = Math.floor( Math.random() * mesMots.length)
         outputSentences = mesPhrases[numberRandom]
         outputspan.textContent = outputSentences
     }
+  //cas incorrect
     else{
-       console.log(score)
+    //progression
+    
+        question+=1
+        updateScore()
      //regeneration de la sortie
         numberRandom = Math.floor( Math.random() * mesMots.length)
         outputSentences = mesPhrases[numberRandom]
