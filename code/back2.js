@@ -3,12 +3,7 @@
 let butonCommencer = document
 let correct =0
 let question=0
-//mise a jour du score
-function scoreUpdate(){
-    let scoreText = document.getElementById("score")
-    let score = `${correct}/${question}`
-    scoreText.textContent = score
-}
+
 //recuperation de du choix 
 let choixUtilisateur = null
 function initChoixElement(){
@@ -82,8 +77,14 @@ function generationDeLaSortie(){
 
     switching()
 }
+//mise a jour du score
+function scoreUpdate(){
+    let scoreText = document.getElementById("score")
+    let score = `${correct}/${question}`
+    scoreText.textContent = score
+}
 //validation du regex
-function correction(){
+function validationDuregex(){
     let utilisateurEntrer = document.getElementById("Userword").value
             function validationEntree(entree) {
             let regex = /^[a-zA-ZÀ-ÿ.\s]+$/ // lettres + accents + espaces
