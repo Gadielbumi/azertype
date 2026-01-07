@@ -213,9 +213,27 @@ form #bouton:hover{
     animation: 0.5s;
     border: 1PX solid #9733EE;
 }
+.Arreter{
+     font-family: Arial, sans-serif;
+    font-weight: 800;
+    color: #ffff;
+    text-transform: uppercase;
+    letter-spacing:1px;
 
 
-form #start{ 
+    height: 3.3em;
+    width: 10em;
+    position: relative;
+    top:24em;
+    left:6em;
+    background: #ED213A;  /* fallback for old browsers */
+    background: -webkit-linear-gradient(to right, #93291E, #ED213A);  /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #93291E, #ED213A); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    border-radius: 1.3em;
+    border: none;
+
+}
+form .commencer{ 
     font-family: Arial, sans-serif;
     font-weight: 800;
     color: #ffff;
