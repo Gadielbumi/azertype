@@ -2,6 +2,7 @@
 //condition de demarage
 let etat =["activer","desactiver"]
 let currentstatusGame = etat[1]
+let valeurDeSortie = null
 let correct = 0
 let question = 0
 let interval; // variable globale pour gérer le setInterval
@@ -26,6 +27,7 @@ function demarage(){
             chronosActivation()
             initChoixElement()
             hiddingChoix()
+            
            
             
         }
@@ -57,54 +59,6 @@ function initChoixElement(){
         })
     }
 }
- //chrono
-function chronosActivation(){
-    function chronos() {
-  let timerElement = document.getElementById("temps"); // cible l'élément unique
-  clearInterval(interval); // stoppe un ancien chrono si relancé
-
-  let timer = 20; // valeur de départ
-  timerElement.textContent = timer;
-
-  interval = setInterval(function() {
-    timer--; 
-    timerElement.textContent = timer;
-
-    if (timer <= 0) {
-      clearInterval(interval);
-      timerElement.textContent = "⏰ Temps écoulé !";
-    
-    }
-  }, 1000); // toutes les 1000 ms = 1 seconde
-}
-function stopChronos(){
-    clearInterval(interval)
-    let timerElement = document.getElementById("temps")
-    timerElement.textContent = "⏹️ Chrono arrêté"
-}
-    switch(currentstatusGame){
-                    
-        case "activer" :
-                chronos()
-            break
-            case "desactiver" :
-                stopChronos()
-            break          
-    }
-}
-//masquage du choix
-function hiddingChoix() {
-  let elementMasquer = document.getElementById("Userword")
-  switch(currentstatusGame){              
-        case "activer" :
-               elementMasquer.classList.remove("hidding")  
-            break
-        case "desactiver" :
-               elementMasquer.classList.add("hidding")
-            break          
-    }
-}
-  
 //debut de fonction de generation de la sortie 
 function generationDeLaSortie(){
         //mes listes
@@ -155,15 +109,65 @@ function generationDeLaSortie(){
             switch(choixUtilisateur){
                 case "mots":  //affichage en fonction du choix 
                     sortieText.textContent =sortieMots
+                    valeurDeSortie = sortieMots
                 break
                 case "phrases":
                     sortieText.textContent =sortiePhrases
+                    valeurDeSortie = sortiePhrases
                 break
             }
         }
 
         switching()
 }
+ //chrono
+function chronosActivation(){
+    function chronos() {
+  let timerElement = document.getElementById("temps"); // cible l'élément unique
+  clearInterval(interval); // stoppe un ancien chrono si relancé
+
+  let timer = 20; // valeur de départ
+  timerElement.textContent = timer;
+
+  interval = setInterval(function() {
+    timer--; 
+    timerElement.textContent = timer;
+
+    if (timer <= 0) {
+      clearInterval(interval);
+      timerElement.textContent = "⏰ Temps écoulé !";
+    }
+  }, 1000); // toutes les 1000 ms = 1 seconde
+}
+function stopChronos(){
+    clearInterval(interval)
+    let timerElement = document.getElementById("temps")
+    timerElement.textContent = "⏹️ Chrono arrêté"
+}
+    switch(currentstatusGame){
+                    
+        case "activer" :
+                chronos()
+            break
+            case "desactiver" :
+                stopChronos()
+            break          
+    }
+}
+//masquage du choix
+function hiddingChoix() {
+  let elementMasquer = document.getElementById("Userword")
+  switch(currentstatusGame){              
+        case "activer" :
+               elementMasquer.classList.remove("hidding")  
+            break
+        case "desactiver" :
+               elementMasquer.classList.add("hidding")
+            break          
+    }
+}
+  
+
     //mise a jour du score
     function scoreUpdate(){
         let scoreText = document.getElementById("score")
@@ -200,6 +204,36 @@ function correction(){
     formData.addEventListener("submit", function(event) {
         event.preventDefault()// empêche le rechargement
         validationDuregex()
-    
+         let utilisateurEntrer = document.getElementById("Userword").value
+        switch(choixUtilisateur){
+                case "mots":  //affichage en fonction du choix 
+                    if(utilisateurEntrer === valeurDeSortie){
+                        correct += 1
+                        question += 1
+                        scoreUpdate()
+                        generationDeLaSortie()
+                    }
+                    else {
+                        alert(valeurDeSortie)
+                        question += 1
+                        scoreUpdate()
+                        generationDeLaSortie()
+                    }
+                break
+                case "phrases":
+                      if(utilisateurEntrer === valeurDeSortie){
+                        correct += 1
+                        question += 1
+                        scoreUpdate()
+                        generationDeLaSortie()
+                    }
+                    else {
+                        alert(valeurDeSortie)
+                        question += 1
+                        scoreUpdate()
+                        generationDeLaSortie()
+                    }
+                break
+        }
     })
 }
