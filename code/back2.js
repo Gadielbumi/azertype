@@ -1,15 +1,18 @@
 
 //condition de demarage
-let etat =["activer","desactiver","pause"]
+let etat =["activer","desactiver"]
 let currentstatusGame = etat[1]
 let correct = 0
 let question = 0
+let interval; // variable globale pour gérer le setInterval
 
 demarage ()
+correction()
 
 function demarage(){
     let etatDemarage = document.getElementById("start").value
     let butonDemarage = document.getElementById("start")
+     hiddingChoix()
     butonDemarage.addEventListener("click", () => {
         
         if(etatDemarage === "commencer" && currentstatusGame === etat[1]){       
@@ -21,26 +24,28 @@ function demarage(){
             butonDemarage.classList.remove("commencer")
             butonDemarage.classList.add("Arreter")
             chronosActivation()
+            initChoixElement()
+            hiddingChoix()
+           
             
         }
         
         else {
-           
-            
             currentstatusGame = etat[1]
             butonDemarage.textContent = "commencer"
             etatDemarage = "commencer"
         //changement de class couleur 
             butonDemarage.classList.add("commencer")
-            butonDemarage.classList.remove("Arreter")  
+            butonDemarage.classList.remove("Arreter")
             chronosActivation()
-              
+            hiddingChoix()
+            
+            
+            
         }   
     })
 }
-
-
-    //recuperation de du choix 
+//recuperation de du choix 
 let choixUtilisateur = null
 function initChoixElement(){
     
@@ -53,14 +58,12 @@ function initChoixElement(){
     }
 }
  //chrono
-
-let interval; // variable globale pour gérer le setInterval
-
-function chronos() {
+function chronosActivation(){
+    function chronos() {
   let timerElement = document.getElementById("temps"); // cible l'élément unique
   clearInterval(interval); // stoppe un ancien chrono si relancé
 
-  let timer = 15; // valeur de départ
+  let timer = 20; // valeur de départ
   timerElement.textContent = timer;
 
   interval = setInterval(function() {
@@ -70,6 +73,7 @@ function chronos() {
     if (timer <= 0) {
       clearInterval(interval);
       timerElement.textContent = "⏰ Temps écoulé !";
+    
     }
   }, 1000); // toutes les 1000 ms = 1 seconde
 }
@@ -78,7 +82,6 @@ function stopChronos(){
     let timerElement = document.getElementById("temps")
     timerElement.textContent = "⏹️ Chrono arrêté"
 }
-function chronosActivation(){
     switch(currentstatusGame){
                     
         case "activer" :
@@ -89,8 +92,20 @@ function chronosActivation(){
             break          
     }
 }
-
-    //debut de fonction de generation de la sortie 
+//masquage du choix
+function hiddingChoix() {
+  let elementMasquer = document.getElementById("Userword")
+  switch(currentstatusGame){              
+        case "activer" :
+               elementMasquer.classList.remove("hidding")  
+            break
+        case "desactiver" :
+               elementMasquer.classList.add("hidding")
+            break          
+    }
+}
+  
+//debut de fonction de generation de la sortie 
 function generationDeLaSortie(){
         //mes listes
         // Liste de 25 mots
@@ -170,6 +185,7 @@ function generationDeLaSortie(){
                 blockUserInput.classList.remove("erreur")
                 errorMessage.classList.add("incorectDefault")
                 errorMessage.classList.remove("incorect")
+                utilisateurEntrer = utilisateurEntrer.value
         } 
         else {
                 blockUserInput.classList.add("erreur")
@@ -177,4 +193,13 @@ function generationDeLaSortie(){
                 errorMessage.classList.add("incorect")
                 
         }
+        
+}
+function correction(){
+    let formData = document.querySelector("form");
+    formData.addEventListener("submit", function(event) {
+        event.preventDefault()// empêche le rechargement
+        validationDuregex()
+    
+    })
 }
