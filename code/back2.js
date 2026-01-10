@@ -27,6 +27,7 @@ function demarage(){
             chronosActivation()
             initChoixElement()
             hiddingChoix()
+
             
            
             
@@ -41,7 +42,6 @@ function demarage(){
             butonDemarage.classList.remove("Arreter")
             chronosActivation()
             hiddingChoix()
-            
             
             
         }   
@@ -214,7 +214,6 @@ function correction(){
                         generationDeLaSortie()
                     }
                     else {
-                        alert(valeurDeSortie)
                         question += 1
                         scoreUpdate()
                         generationDeLaSortie()
@@ -228,7 +227,6 @@ function correction(){
                         generationDeLaSortie()
                     }
                     else {
-                        alert(valeurDeSortie)
                         question += 1
                         scoreUpdate()
                         generationDeLaSortie()

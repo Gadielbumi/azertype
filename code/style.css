@@ -158,10 +158,10 @@ form label{
 
 }
 #Userword{
-    height:auto;
+    height:5em;
     width:25em;
     position: absolute;
-    top:12em ;
+    top:9em ;
     left:12em;
     overflow: auto;
     border-radius: 0.5em ;
@@ -201,8 +201,8 @@ form #bouton{
     height: 3.3em;
     width: 9em;
     position: relative;
-    top:24em;
-    left:3em;
+    top:19em;
+    left:2.5em;
   background: -webkit-linear-gradient(to right, #9733EE, #DA22FF);  /* Chrome 10-25, Safari 5.1-6 */
     background: linear-gradient(to right, #9733EE, #DA22FF); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
 
@@ -226,14 +226,14 @@ form #bouton:hover{
 
 
     height: 3.3em;
-    width: 10em;
+    width: 11em;
     position: relative;
-    top:24em;
-    left:6em;
+    top:19em;
+    left:5.5em;
     background: #ED213A;  /* fallback for old browsers */
     background: -webkit-linear-gradient(to right, #93291E, #ED213A);  /* Chrome 10-25, Safari 5.1-6 */
     background: linear-gradient(to right, #93291E, #ED213A); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
-    border-radius: 1.3em;
+    border-radius: 1.3em ;
     border: none;
 
 }
@@ -250,7 +250,7 @@ form .commencer{
     height: 3.3em;
     width: 10em;
     position: relative;
-    top:24em;
+    top:19em;
     left:6em;
    
     border-radius: 1.3em;
@@ -300,7 +300,7 @@ form #start:hover{
     flex-direction:row;
     gap:2em;
     position:absolute;
-    top:33.5em;
+    top:30.5em;
     left:11em;
 }
 .info p{
