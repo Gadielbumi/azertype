@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="back.js" defer></script>
+    <script src="back2.js" defer></script>
+    <script src="slider.js" defer></script>
     <link rel="stylesheet"  href="style.css">
      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
      
     <title>Azertype</title>
 </head>
@@ -13,10 +15,10 @@
    <aside class="slider">
         <div id="itemsimg">
           
-                <img src="../img/slider/pink-blue-sky-with-mountains.jpg" alt="pink-blue-sky-with-mountains" class="active">
-                <img src="../img/slider/beautiful-bright-pop-landscapes.jpg" alt="beautiful-bright-pop-landscapes">
-                <img src="../img/slider/beautiful-view-with-clouds.jpg" alt="beautiful-view-with-clouds">
-                <img src="../img/slider/top-mountain-view.jpg" alt="top-mountain-view">                        
+                <img src="../img/slider/pink-blue-sky-with-mountains.jpg" alt="pink-blue-sky-with-mountains" class="active" id="D1">
+                <img src="../img/slider/beautiful-bright-pop-landscapes.jpg" alt="beautiful-bright-pop-landscapes" id="2">
+                <img src="../img/slider/beautiful-view-with-clouds.jpg" alt="beautiful-view-with-clouds" id="3">
+                <img src="../img/slider/top-mountain-view.jpg" alt="top-mountain-view" id="4">                        
         </div>
        <div class="fleche">
                         <a href="#" id="arrow-left" class="arrow"><i class="fa-solid fa-arrow-left"></i></a>
@@ -42,17 +44,19 @@
          <p>Quelle type voulez vous: </p>
        
             <form action="" method="get">
-                <input type="radio" name="choix" id="mots"><label for="mots"> mots</label>
-                <input type="radio" name="choix" id="phrases" checked><label for="phrases"> phrases</label>
-                <textarea  name="Userword" id="Userword" placeholder="ex:bonjour" rows="5" cols="30"></textarea>
+                <input type="radio" name="choix" id="mots" value="mots"><label for="mots"> mots</label>
+                <input type="radio" name="choix" id="phrases" value="phrases"><label for="phrases" > phrases</label>
+                <input required type="text" id="Userword" class="Userword" placeholder="ex:bonjour" rows="5" cols="30">
+                <span id="errorMessage" class="incorectDefault">❌ Erreur : caractères non autorisés !</span>
                 <input id="bouton"type="submit" value="valider">
+                <button class="commencer" id="start" type="button" value="commencer">commencer</button>
             </form>
-        <div class="output">
+        <div id="output">
             <p>Saisez: <span id="systemWord">mon mot</span></p>
         </div>
         <div class="info">
-            <p>temps restant: <span id="temps"> 8:00</span></p>
-            <p>score: <span id="score">6/10</span></p>
+            <p>temps restant: <span id="temps">30</span></p>
+            <p>score: <span id="score">0/0</span></p>
         </div>
         <!-- <p class="logo">a</p> -->
         
@@ -66,7 +70,6 @@
             </div>
     </footer>
 
-  
     
         
 </body>
